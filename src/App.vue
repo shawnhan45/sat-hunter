@@ -6,7 +6,7 @@
       v-if="sidebarCollapsed"
       type="button"
       title="展开设置面板"
-      class="fixed top-3 left-14 z-1000 flex items-center gap-2 px-3 py-2 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-slate-200/90 dark:border-slate-700 shadow-lg text-xs font-semibold text-slate-800 dark:text-slate-100 hover:border-blue-400 dark:hover:border-blue-500 cursor-pointer transition-all"
+      class="fixed top-3 left-14 z-1000 flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur border border-slate-200/90 dark:border-slate-700 shadow-lg text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-blue-400 dark:hover:border-blue-500 cursor-pointer transition-all"
       @click="sidebarCollapsed = false">
       <svg
         width="18"
@@ -46,14 +46,14 @@
     <!-- Left Workbench Sidebar -->
     <aside
       v-show="!sidebarCollapsed"
-      class="flex flex-col w-[356px] max-w-[90vw] shrink-0 h-full bg-white dark:bg-slate-900 border-r border-slate-200/90 dark:border-slate-800 shadow-xl z-1000 select-none">
-      <!-- Compact Header (48px) -->
+      class="flex flex-col w-[388px] max-w-[92vw] shrink-0 h-full bg-white dark:bg-slate-900 border-r border-slate-200/90 dark:border-slate-800 shadow-xl z-1000 select-none">
+      <!-- Compact Header (52px) -->
       <header
-        class="h-12 px-3.5 shrink-0 border-b border-slate-200/80 dark:border-slate-800 flex justify-between items-center">
+        class="h-[52px] px-3.5 shrink-0 border-b border-slate-200/80 dark:border-slate-800 flex justify-between items-center">
         <div class="flex items-center gap-2 min-w-0">
           <svg
-            width="28"
-            height="28"
+            width="30"
+            height="30"
             viewBox="0 0 100 100"
             fill="none"
             class="shrink-0"
@@ -82,11 +82,11 @@
                 repeatCount="indefinite" />
             </rect>
           </svg>
-          <h1 class="text-sm font-bold text-slate-800 dark:text-slate-100 truncate">
+          <h1 class="text-base font-bold text-slate-800 dark:text-slate-100 truncate">
             卫星底图下载器
           </h1>
           <span
-            class="shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded-md"
+            class="shrink-0 text-xs font-semibold px-2 py-0.5 rounded-md"
             :class="
               session
                 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
@@ -160,12 +160,12 @@
         <section
           class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/35 p-2.5">
           <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">
+            <span class="text-sm font-semibold text-slate-800 dark:text-slate-100">
               1. 选区范围
             </span>
             <div class="flex items-center gap-1 min-w-0">
               <span
-                class="text-[11px] font-medium px-2 py-0.5 rounded-full truncate max-w-[175px]"
+                class="text-xs font-medium px-2 py-0.5 rounded-full truncate max-w-[185px]"
                 :class="
                   currentMode === 'polygon'
                     ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/80 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
@@ -180,7 +180,7 @@
                 type="button"
                 title="清空当前选区"
                 :disabled="isDownloading"
-                class="px-1.5 py-0.5 rounded text-[11px] text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:text-rose-400 dark:hover:bg-rose-500/15 cursor-pointer transition-colors disabled:opacity-40"
+                class="px-1.5 py-0.5 rounded text-xs text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:text-rose-400 dark:hover:bg-rose-500/15 cursor-pointer transition-colors disabled:opacity-40"
                 @click="clearSelection">
                 清除
               </button>
@@ -192,7 +192,7 @@
             class="grid grid-cols-3 gap-1 p-0.5 rounded-lg bg-slate-200/75 dark:bg-slate-800/90 mb-2">
             <button
               type="button"
-              class="h-7 rounded-md text-xs font-medium transition-all cursor-pointer"
+              class="h-8 rounded-md text-[13px] font-medium transition-all cursor-pointer"
               :class="
                 activeTab === 'region'
                   ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
@@ -203,7 +203,7 @@
             </button>
             <button
               type="button"
-              class="h-7 rounded-md text-xs font-medium transition-all cursor-pointer"
+              class="h-8 rounded-md text-[13px] font-medium transition-all cursor-pointer"
               :class="
                 activeTab === 'rect'
                   ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
@@ -214,7 +214,7 @@
             </button>
             <button
               type="button"
-              class="h-7 rounded-md text-xs font-medium transition-all cursor-pointer tabular-nums"
+              class="h-8 rounded-md text-[13px] font-medium transition-all cursor-pointer tabular-nums"
               :class="
                 activeTab === 'fav'
                   ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
@@ -237,12 +237,12 @@
               @update:modelValue="onRegionSelect"
               @clear="clearSelection"
               @retry="loadAddressData" />
-            <p v-if="searchError" class="mt-1 text-[11px] text-rose-500 dark:text-rose-400">
+            <p v-if="searchError" class="mt-1 text-xs text-rose-500 dark:text-rose-400">
               {{ searchError }}
             </p>
             <p
               v-else-if="session"
-              class="mt-1 text-[11px] text-amber-600 dark:text-amber-400">
+              class="mt-1 text-xs text-amber-600 dark:text-amber-400">
               本地连接模式仅接收「矩形框选」，行政区轮廓可使用下方浏览器直下。
             </p>
           </div>
@@ -253,7 +253,7 @@
               <button
                 type="button"
                 :disabled="isDownloading"
-                class="flex-1 h-9 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 border transition-all cursor-pointer disabled:opacity-50"
+                class="flex-1 h-10 px-3 rounded-lg text-[13.5px] font-semibold flex items-center justify-center gap-1.5 border transition-all cursor-pointer disabled:opacity-50"
                 :class="
                   isDrawingRect
                     ? 'bg-blue-600 text-white border-blue-600 ring-2 ring-blue-500/25'
@@ -264,8 +264,8 @@
                 @click="toggleRectDraw">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  width="14"
-                  height="14"
+                  width="15"
+                  height="15"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -289,7 +289,7 @@
                 v-if="currentMode === 'rect' && !isSavingFav"
                 type="button"
                 title="收藏当前矩形范围"
-                class="h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer transition-colors shrink-0"
+                class="h-10 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-[13px] font-medium text-slate-600 dark:text-slate-300 hover:border-blue-400 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer transition-colors shrink-0"
                 @click="openSaveFavorite">
                 收藏
               </button>
@@ -305,25 +305,25 @@
                 type="text"
                 maxlength="40"
                 placeholder="输入收藏名称…"
-                class="flex-1 h-7 px-2.5 rounded-md bg-white dark:bg-slate-800 border border-blue-400 dark:border-blue-500 text-xs text-slate-800 dark:text-slate-100 outline-none"
+                class="flex-1 h-8 px-2.5 rounded-md bg-white dark:bg-slate-800 border border-blue-400 dark:border-blue-500 text-sm text-slate-800 dark:text-slate-100 outline-none"
                 @keyup.enter="confirmSaveRange"
                 @keyup.esc="isSavingFav = false" />
               <button
                 type="button"
-                class="h-7 px-2.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium cursor-pointer"
+                class="h-8 px-3 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium cursor-pointer"
                 @click="confirmSaveRange">
                 保存
               </button>
               <button
                 type="button"
-                class="h-7 px-2 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs cursor-pointer"
+                class="h-8 px-2.5 rounded-md bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs cursor-pointer"
                 @click="isSavingFav = false">
                 取消
               </button>
             </div>
             <p
               v-else
-              class="mt-1 text-[11px] text-slate-400 dark:text-slate-500">
+              class="mt-1 text-xs text-slate-500 dark:text-slate-400">
               {{
                 currentMode === "rect"
                   ? "提示：可直接拖拽地图上矩形的四个角点微调范围"
@@ -336,7 +336,7 @@
           <div v-else>
             <div
               v-if="favorites.length === 0"
-              class="h-9 px-2 flex items-center justify-between text-xs text-slate-400 dark:text-slate-500">
+              class="h-10 px-2 flex items-center justify-between text-[13px] text-slate-400 dark:text-slate-500">
               <span>暂无收藏的矩形研究区</span>
               <button
                 v-if="currentMode === 'rect'"
@@ -351,24 +351,24 @@
             </div>
             <div
               v-else
-              class="max-h-24 overflow-y-auto custom-scrollbar divide-y divide-slate-200/60 dark:divide-slate-700/60 rounded-lg border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800/80">
+              class="max-h-28 overflow-y-auto custom-scrollbar divide-y divide-slate-200/60 dark:divide-slate-700/60 rounded-lg border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-800/80">
               <div
                 v-for="f in favorites"
                 :key="f.name"
-                class="flex items-center justify-between px-2.5 py-1.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+                class="flex items-center justify-between px-2.5 py-2 text-[13px] hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
                 <button
                   type="button"
                   class="flex-1 text-left truncate font-medium text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 cursor-pointer"
                   @click="restoreRange(f)">
                   {{ f.name }}
-                  <span class="ml-1.5 text-[10px] text-slate-400 dark:text-slate-500 font-normal">
+                  <span class="ml-1.5 text-xs text-slate-400 dark:text-slate-500 font-normal">
                     Z{{ f.zoom }} · {{ shortMapName(f.source) }}
                   </span>
                 </button>
                 <button
                   type="button"
                   title="移除此收藏"
-                  class="ml-2 px-1.5 py-0.5 rounded text-[11px] text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:text-rose-400 dark:hover:bg-rose-500/15 cursor-pointer"
+                  class="ml-2 px-1.5 py-0.5 rounded text-xs text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:text-rose-400 dark:hover:bg-rose-500/15 cursor-pointer"
                   @click="storeRanges(favorites.filter((item) => item.name !== f.name))">
                   移除
                 </button>
@@ -380,11 +380,11 @@
         <!-- Section 2: 底图图源 (2-Column Grid, Zero Truncation) -->
         <section
           class="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/35 p-2.5">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-semibold text-slate-800 dark:text-slate-100">
               2. 底图图源
             </span>
-            <span class="text-[11px] text-slate-400 dark:text-slate-500">
+            <span class="text-xs text-slate-400 dark:text-slate-500">
               {{ session ? "绿点支持本地下载器" : "绿点含独立路网注记" }}
             </span>
           </div>
@@ -395,7 +395,7 @@
               :key="option.id"
               type="button"
               :disabled="isDownloading"
-              class="h-7 px-2.5 text-xs font-medium rounded-lg border flex items-center justify-between gap-1 transition-all cursor-pointer disabled:opacity-50"
+              class="h-8 px-2.5 text-[13px] font-medium rounded-lg border flex items-center justify-between gap-1 transition-all cursor-pointer disabled:opacity-50"
               :class="
                 option.id === currentBaseMap
                   ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
@@ -423,10 +423,10 @@
             v-if="currentBaseMap === 'tianditu'"
             class="mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70 space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-medium text-slate-600 dark:text-slate-300">
+              <span class="text-xs font-medium text-slate-600 dark:text-slate-300">
                 天地图浏览器密钥 (tk)
               </span>
-              <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 cursor-pointer">
+              <label class="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 cursor-pointer">
                 <input
                   type="checkbox"
                   v-model="rememberKey"
@@ -439,20 +439,20 @@
                 :value="tiandituKeyDraft"
                 :type="showTiandituKey ? 'text' : 'password'"
                 placeholder="粘贴天地图 Web 端 tk 密钥…"
-                class="w-full h-8 pl-2.5 pr-14 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-blue-500 outline-none text-xs text-slate-800 dark:text-slate-100 placeholder-slate-400"
+                class="w-full h-9 pl-2.5 pr-14 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-blue-500 outline-none text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400"
                 @input="onTiandituKeyInput"
                 @blur="commitTiandituKey"
                 @keyup.enter="commitTiandituKey" />
               <button
                 type="button"
-                class="absolute right-2 px-1.5 py-0.5 rounded text-[11px] text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                class="absolute right-2 px-1.5 py-0.5 rounded text-xs text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                 @click="showTiandituKey = !showTiandituKey">
                 {{ showTiandituKey ? "隐藏" : "显示" }}
               </button>
             </div>
             <p
               v-if="keyStorageError"
-              class="text-[11px] text-amber-600 dark:text-amber-400">
+              class="text-xs text-amber-600 dark:text-amber-400">
               {{ keyStorageError }}
             </p>
           </div>
@@ -464,7 +464,7 @@
           <!-- Zoom Slider + Map Zoom Sync -->
           <div>
             <div class="flex items-center justify-between mb-1.5">
-              <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">
+              <span class="text-sm font-semibold text-slate-800 dark:text-slate-100">
                 3. 导出级别 (Zoom)
               </span>
               <div class="flex items-center gap-1.5">
@@ -472,12 +472,12 @@
                   type="button"
                   title="将导出级别同步为当前地图浏览缩放级别"
                   :disabled="isDownloading || clampedMapZoom === zoomLevel"
-                  class="px-1.5 py-0.5 rounded text-[11px] font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:border-blue-300 dark:hover:text-blue-300 cursor-pointer transition-colors disabled:opacity-45 disabled:cursor-default tabular-nums"
+                  class="px-2 py-0.5 rounded text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-blue-600 hover:border-blue-300 dark:hover:text-blue-300 cursor-pointer transition-colors disabled:opacity-45 disabled:cursor-default tabular-nums"
                   @click="syncZoomFromMap">
                   视图 Z{{ mapZoom }} ↻
                 </button>
                 <span
-                  class="text-xs font-bold text-blue-600 bg-blue-50 border border-blue-200/70 px-2 py-0.5 rounded-md dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30 tabular-nums">
+                  class="text-[13px] font-bold text-blue-600 bg-blue-50 border border-blue-200/70 px-2 py-0.5 rounded-md dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30 tabular-nums">
                   Z{{ zoomLevel }} · {{ zoomScaleLabel }}
                 </span>
               </div>
@@ -492,7 +492,7 @@
               class="sat-range w-full bg-slate-200 dark:bg-slate-700 cursor-pointer" />
 
             <div
-              class="flex justify-between mt-1 text-[10px] text-slate-400 dark:text-slate-500 tabular-nums">
+              class="flex justify-between mt-1 text-[11px] text-slate-400 dark:text-slate-500 tabular-nums">
               <span>6 国家级</span>
               <span>10 省市级</span>
               <span>14 区县级</span>
@@ -503,12 +503,12 @@
           <!-- Layer Content (Always mounted -> Zero Layout Shift!) -->
           <div>
             <div class="flex items-center justify-between mb-1">
-              <span class="text-[11px] font-medium text-slate-600 dark:text-slate-400">
+              <span class="text-xs font-medium text-slate-600 dark:text-slate-400">
                 图层内容
               </span>
               <span
                 v-if="!activeLabels"
-                class="text-[10px] text-slate-400 dark:text-slate-500">
+                class="text-xs text-slate-400 dark:text-slate-500">
                 当前底图无独立注记层
               </span>
             </div>
@@ -518,7 +518,7 @@
                 type="button"
                 :disabled="isDownloading || !activeLabels"
                 title="叠加卫星底图与透明道路地名注记"
-                class="h-7 rounded-md text-xs font-medium transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                class="h-8 rounded-md text-[13px] font-medium transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 :class="
                   effectiveMode === 'both'
                     ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
@@ -531,7 +531,7 @@
                 type="button"
                 :disabled="isDownloading"
                 title="仅导出无文字底图影像"
-                class="h-7 rounded-md text-xs font-medium transition-all cursor-pointer disabled:opacity-40"
+                class="h-8 rounded-md text-[13px] font-medium transition-all cursor-pointer disabled:opacity-40"
                 :class="
                   effectiveMode === 'base'
                     ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
@@ -544,7 +544,7 @@
                 type="button"
                 :disabled="isDownloading || !activeLabels"
                 title="仅导出透明底道路与地名注记图层"
-                class="h-7 rounded-md text-xs font-medium transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                class="h-8 rounded-md text-[13px] font-medium transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 :class="
                   effectiveMode === 'labels'
                     ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
@@ -564,7 +564,7 @@
                 type="button"
                 :disabled="isDownloading"
                 title="含 WGS84 空间参考，可直接拖入 ArcGIS / QGIS"
-                class="h-7 px-2.5 rounded-md text-xs font-medium transition-all cursor-pointer"
+                class="h-8 px-3 rounded-md text-[13px] font-medium transition-all cursor-pointer"
                 :class="
                   fileFormat === 'tif'
                     ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
@@ -577,7 +577,7 @@
                 type="button"
                 :disabled="isDownloading"
                 title="普通无坐标 PNG 图片"
-                class="h-7 px-2.5 rounded-md text-xs font-medium transition-all cursor-pointer"
+                class="h-8 px-3 rounded-md text-[13px] font-medium transition-all cursor-pointer"
                 :class="
                   fileFormat === 'png'
                     ? 'bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs'
@@ -590,7 +590,7 @@
 
             <label
               title="将中国大陆 GCJ-02 火星坐标图源近似纠偏为 WGS84 地理坐标（GeoTIFF 或本地任务生效）"
-              class="flex items-center gap-1.5 text-xs select-none"
+              class="flex items-center gap-1.5 text-[13px] select-none"
               :class="
                 fileFormat === 'tif' || localSupported
                   ? 'text-slate-700 dark:text-slate-200 cursor-pointer'
@@ -600,7 +600,7 @@
                 type="checkbox"
                 v-model="correctGcj"
                 :disabled="isDownloading || (fileFormat !== 'tif' && !localSupported)"
-                class="rounded border-slate-300 accent-blue-600 cursor-pointer" />
+                class="w-3.5 h-3.5 rounded border-slate-300 accent-blue-600 cursor-pointer" />
               <span class="font-medium">GCJ-02 纠偏</span>
             </label>
           </div>
@@ -612,7 +612,7 @@
         class="shrink-0 px-3.5 py-2.5 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 space-y-2">
         <!-- Live Telemetry / Warning Pill -->
         <div
-          class="px-2.5 py-1.5 rounded-lg border text-[11px] leading-snug tabular-nums flex items-start gap-1.5"
+          class="px-2.5 py-1.5 rounded-lg border text-xs leading-snug tabular-nums flex items-start gap-1.5"
           :class="
             tileCount > 1000 || oversized
               ? 'bg-amber-50/90 text-amber-800 border-amber-200 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30'
@@ -645,11 +645,11 @@
           <button
             type="button"
             :disabled="!localSupported || isDownloading || sending"
-            class="w-full h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm shadow-blue-500/20 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none dark:disabled:bg-slate-800 dark:disabled:text-slate-500 cursor-pointer disabled:cursor-not-allowed transition-all active:scale-[0.99]"
+            class="w-full h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm shadow-blue-500/20 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none dark:disabled:bg-slate-800 dark:disabled:text-slate-500 cursor-pointer disabled:cursor-not-allowed transition-all active:scale-[0.99]"
             @click="exportLocalTask">
             {{ sending ? "正在发送至本地下载器…" : "发送到本地下载器 (GeoTIFF)" }}
           </button>
-          <div class="flex items-center justify-between gap-2 text-[11px]">
+          <div class="flex items-center justify-between gap-2 text-xs">
             <span class="text-slate-400 dark:text-slate-500 truncate">
               {{
                 !localSupported
@@ -672,7 +672,7 @@
           </div>
         </template>
 
-        <!-- Standalone Web / GitHub Pages Mode Buttons (Side-by-side, Zero Jump) -->
+        <!-- Standalone Web / GitHub Pages Mode Buttons (Always Visible, Side-by-side) -->
         <template v-else>
           <div class="flex items-center gap-2">
             <button
@@ -684,7 +684,7 @@
                 isDownloading ||
                 (currentBaseMap === 'tianditu' && !tiandituKey)
               "
-              class="flex-1 h-10 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm shadow-blue-500/20 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none dark:disabled:bg-slate-800 dark:disabled:text-slate-500 cursor-pointer disabled:cursor-not-allowed transition-all active:scale-[0.99]"
+              class="flex-1 h-10 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm shadow-blue-500/20 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none dark:disabled:bg-slate-800 dark:disabled:text-slate-500 cursor-pointer disabled:cursor-not-allowed transition-all active:scale-[0.99]"
               @click="startDownload">
               {{
                 isDownloading
@@ -694,15 +694,20 @@
             </button>
 
             <button
-              v-if="localSupported"
               type="button"
-              :disabled="isDownloading"
-              title="导出 .satjob.json 任务文件，在 Windows 本地下载器中支持超大图分幅与 CGCS2000 坐标系"
-              class="h-10 px-3 shrink-0 rounded-xl border font-semibold text-xs transition-all cursor-pointer disabled:opacity-50"
+              :disabled="isDownloading || !localSupported"
+              :title="
+                localSupported
+                  ? '导出 .satjob.json 任务文件，在 Windows 本地下载器中支持超大图分幅与 CGCS2000 坐标系'
+                  : '请先选择高德或天地图，并在地图上绘制矩形选区以导出本地任务'
+              "
+              class="h-10 px-3 shrink-0 rounded-xl border font-semibold text-[13px] transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
               :class="
-                oversized
+                localSupported && oversized
                   ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 shadow-sm'
-                  : 'bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-300 border-blue-200 dark:border-blue-500/40 hover:bg-blue-50 dark:hover:bg-blue-500/15'
+                  : localSupported
+                    ? 'bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-300 border-blue-300 dark:border-blue-500/50 hover:bg-blue-50 dark:hover:bg-blue-500/15'
+                    : 'bg-slate-50 dark:bg-slate-800/60 text-slate-400 dark:text-slate-500 border-slate-200 dark:border-slate-700'
               "
               @click="exportLocalTask">
               导出本地任务
@@ -719,7 +724,7 @@
 
           <p
             v-if="tileCount > 0 && statusText"
-            class="text-center text-[11px] text-slate-500 dark:text-slate-400 truncate">
+            class="text-center text-xs text-slate-500 dark:text-slate-400 truncate">
             {{ statusText }}
           </p>
         </template>

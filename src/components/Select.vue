@@ -1,7 +1,7 @@
 <template>
   <div class="relative w-full" ref="containerRef">
     <div
-      class="relative flex items-center w-full h-9 bg-slate-50 dark:bg-slate-800/80 border rounded-lg transition-all duration-150"
+      class="relative flex items-center w-full h-10 bg-slate-50 dark:bg-slate-800/80 border rounded-lg transition-all duration-150"
       :class="[
         isOpen
           ? 'border-blue-500 bg-white dark:bg-slate-800 ring-2 ring-blue-500/15 dark:ring-blue-400/20'
@@ -45,7 +45,7 @@
         :value="displayValue"
         :placeholder="inputPlaceholder"
         :disabled="disabled"
-        class="w-full pr-14 py-1.5 bg-transparent outline-none text-xs font-medium text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500"
+        class="w-full pr-14 py-1.5 bg-transparent outline-none text-sm font-medium text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500"
         @input="handleInput"
         @focus="handleFocus"
         @blur="handleBlur"
@@ -130,7 +130,7 @@
             <div
               v-for="item in visibleOptions"
               :key="item.adcode"
-              class="px-3 flex items-center gap-2 text-xs cursor-pointer transition-colors duration-100"
+              class="px-3 flex items-center gap-2 text-sm cursor-pointer transition-colors duration-100"
               :style="{ height: `${itemHeight}px` }"
               :class="[
                 modelValue === item.adcode
@@ -141,11 +141,11 @@
               <span class="truncate">{{ item.name }}</span>
               <span
                 v-if="item.level"
-                class="shrink-0 px-1.5 py-0.5 rounded text-[10px] font-medium"
+                class="shrink-0 px-1.5 py-0.5 rounded text-[11px] font-medium"
                 :class="levelBadgeClass(item.level)">
                 {{ formatLevel(item.level) }}
               </span>
-              <span class="ml-auto text-[10px] text-slate-400 dark:text-slate-500 tabular-nums">
+              <span class="ml-auto text-xs text-slate-400 dark:text-slate-500 tabular-nums">
                 {{ item.adcode }}
               </span>
             </div>
@@ -180,8 +180,8 @@
   const props = withDefaults(defineProps<Props>(), {
     options: () => [],
     placeholder: "搜索省、市、区县名称或代码…",
-    itemHeight: 32,
-    dropdownHeight: 240,
+    itemHeight: 36,
+    dropdownHeight: 252,
     disabled: false,
     loading: false,
     error: "",
