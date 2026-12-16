@@ -630,9 +630,18 @@
                 oversized ? "已超网页画布上限，" : "瓦片较多，"
               }}{{
                 localSupported
-                  ? "建议使用本地下载器。"
-                  : "请缩小范围或降低级别。"
+                  ? "请点击下方「导出本地任务」交由本地下载器处理。"
+                  : currentMode === "polygon"
+                    ? "本地下载器当前仅支持矩形框选，可转为外接矩形或降低级别。"
+                    : "本地下载器当前仅支持高德/天地图，请切换图源或降低级别。"
               }}
+              <button
+                v-if="oversized && currentMode === 'polygon'"
+                type="button"
+                class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded bg-amber-200/80 hover:bg-amber-300/90 dark:bg-amber-500/25 dark:hover:bg-amber-500/40 text-amber-900 dark:text-amber-200 font-semibold cursor-pointer transition-colors"
+                @click="convertPolygonToRect">
+                转为外接矩形
+              </button>
             </template>
             <template v-else>
               {{ estimate }}
@@ -672,7 +681,7 @@
           </div>
         </template>
 
-        <!-- Standalone Web / GitHub Pages Mode Buttons (Always Visible, Side-by-side) -->
+        <!-- Standalone Web / GitHub Pages Mode Buttons (Show local export only when oversized) -->
         <template v-else>
           <div class="flex items-center gap-2">
             <button
@@ -689,25 +698,28 @@
               {{
                 isDownloading
                   ? `下载拼接中 ${downloadProgress}%`
-                  : `浏览器下载 (${fileFormat === "tif" ? "GeoTIFF" : "PNG"})`
+                  : oversized
+                    ? "超出网页上限"
+                    : `浏览器下载 (${fileFormat === "tif" ? "GeoTIFF" : "PNG"})`
               }}
             </button>
 
             <button
+              v-if="oversized"
               type="button"
               :disabled="isDownloading || !localSupported"
               :title="
                 localSupported
                   ? '导出 .satjob.json 任务文件，在 Windows 本地下载器中支持超大图分幅与 CGCS2000 坐标系'
-                  : '请先选择高德或天地图，并在地图上绘制矩形选区以导出本地任务'
+                  : currentMode === 'polygon'
+                    ? '本地下载器当前仅支持矩形框选，请先点击上方「转为外接矩形」'
+                    : '本地下载器当前仅支持高德或天地图，请切换图源后导出'
               "
-              class="h-10 px-3 shrink-0 rounded-xl border font-semibold text-[13px] transition-all cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+              class="h-10 px-3.5 shrink-0 rounded-xl border font-bold text-[13px] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               :class="
-                localSupported && oversized
-                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 shadow-sm'
-                  : localSupported
-                    ? 'bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-300 border-blue-300 dark:border-blue-500/50 hover:bg-blue-50 dark:hover:bg-blue-500/15'
-                    : 'bg-slate-50 dark:bg-slate-800/60 text-slate-400 dark:text-slate-500 border-slate-200 dark:border-slate-700'
+                localSupported
+                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 shadow-sm shadow-emerald-500/20'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border-slate-200 dark:border-slate-700'
               "
               @click="exportLocalTask">
               导出本地任务
@@ -1192,6 +1204,24 @@
     isSavingFav.value = false;
     clearAllLayers(true);
     statusText.value = "已清除选区，请重新选择范围";
+  }
+
+  function convertPolygonToRect() {
+    if (currentMode.value !== "polygon" || !cityLayer.value || !map.value) return;
+    const bounds = (cityLayer.value as L.GeoJSON).getBounds();
+    clearAllLayers(false);
+    searchQuery.value = undefined;
+    searchError.value = "";
+    activeTab.value = "rect";
+    const rect = L.rectangle(bounds).addTo(map.value);
+    rectLayer.value = rect;
+    recordRectAnchor(rect);
+    rect.on("pm:edit", () => {
+      recordRectAnchor(rect);
+      updateEstimate();
+    });
+    setMode("rect");
+    statusText.value = "已转为外接矩形，可微调角点后导出本地任务";
   }
 
   onMounted(() => {
