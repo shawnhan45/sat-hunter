@@ -17,7 +17,7 @@ from download import PROVIDERS, Stopped, estimate, read_job, run, task_id
 from redline import import_area
 from webmap import open_map
 
-VERSION = '1.7.0'
+VERSION = '2.0.0'
 
 def enable_high_dpi():
     try:

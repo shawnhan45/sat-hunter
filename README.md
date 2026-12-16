@@ -28,7 +28,7 @@
 
 Sat-Hunter 提供 **在线网页端（即开即用）** 与 **Windows 本地桌面端（免安装便携包，突破浏览器画布内存上限）** 两种协同工作模式：
 
-| 能力项 | 在线网页版（GitHub Pages） | Windows 本地下载器（v1.6+） |
+| 能力项 | 在线网页版（GitHub Pages） | Windows 本地下载器（v2.0+） |
 | :--- | :--- | :--- |
 | **运行方式** | 浏览器直接打开，零安装 | 下载单文件 `SatHunter-Windows-x64-v*.exe` 双击即用（免安装、免装 GDAL） |
 | **支持图源** | 高德、天地图、Google 卫星、ESRI 卫星/萤火虫/地形/灰底（8 种） | **全部 8 种图源**（支持纯影像 / 影像＋路网注记 / 仅透明注记） |
@@ -99,7 +99,7 @@ python -B tests/bridge.py
 ### CI / CD 发布流程
 
 - **日常更新网页（GitHub Pages）**：推送代码至 `main` 分支（或在 Actions 页面手动触发），GitHub Actions 会自动编译前端并发布至 `gh-pages` 分支。
-- **发布桌面版单文件 EXE（GitHub Releases）**：更新 `package.json` 中的 `version` 后，推送 `v*` 标签（如 `git tag v1.7.0 && git push origin v1.7.0`），Actions 将同时更新 GitHub Pages 并自动打包上传 `SatHunter-Windows-x64-v*.exe` 至 Releases。
+- **发布桌面版单文件 EXE（GitHub Releases）**：更新 `package.json` 中的 `version` 后，推送 `v*` 标签（如 `git tag v2.0.0 && git push origin v2.0.0`），Actions 将同时更新 GitHub Pages 并自动打包上传 `SatHunter-Windows-x64-v*.exe` 至 Releases。
 
 ---
 

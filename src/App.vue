@@ -92,7 +92,7 @@
                 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
                 : 'bg-blue-50 text-blue-700 border border-blue-200/70 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30'
             ">
-            {{ session ? "本地连接 1.7.0" : "Pro" }}
+            {{ session ? "本地连接 2.0.0" : "Pro" }}
           </span>
         </div>
 

@@ -1,6 +1,6 @@
-Sat Hunter 1.6.2 · Windows x64
+Sat Hunter 2.0.0 · Windows x64
 
-解压至本地可写目录，双击「启动下载器.cmd」。下载时保持程序打开。
+直接双击 SatHunter-Windows-x64-v2.0.0.exe 即可运行（若使用源码目录则双击「启动下载器.cmd」）。下载时保持程序打开。
 
 在地图上框选
 1. 点「Chrome 框选」，选择高德或天地图，画矩形，选级别和下载内容。
