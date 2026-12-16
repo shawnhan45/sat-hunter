@@ -16,7 +16,7 @@ import webbrowser
 from download import PROVIDERS, Stopped, estimate, read_job, run, task_id
 from webmap import open_map
 
-VERSION = '2.0.3'
+VERSION = '2.0.4'
 TDT_CONSOLE_URL = 'https://console.tianditu.gov.cn/api/key'
 
 OUTPUT_SYSTEMS = {
