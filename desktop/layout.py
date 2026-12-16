@@ -4,6 +4,7 @@ import math
 import numpy as np
 from pyproj import Transformer
 import shapely
+from shapely.geometry import shape as shapely_shape
 from grid import pixel, offset
 
 @dataclass
@@ -24,7 +25,13 @@ class Layout:
             raise ValueError("不支持此输出坐标系")
         self.grid = grid
         self.epsg = epsg
-        self.area = shapely.from_wkb(bytes.fromhex(job['outline'])) if 'outline' in job else None
+        self.area = None
+        if 'outline' in job:
+            raw = job['outline']
+            geom = shapely.from_wkb(bytes.fromhex(raw)) if isinstance(raw, str) else shapely_shape(raw)
+            if not geom.is_valid:
+                geom = shapely.make_valid(geom)
+            self.area = geom
         if self.area is not None:
             shapely.prepare(self.area)
             bounds = self.area.bounds

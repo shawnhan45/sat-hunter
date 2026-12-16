@@ -5,7 +5,7 @@ import tempfile
 from PIL import Image
 from boundary import make_job
 from redline import preview
-from download import run,estimate,Stopped
+from download import run,estimate,Stopped,validate_job,PROVIDERS
 import numpy as np
 
 def fake(job,x,y,layer,key,stop):
@@ -53,3 +53,28 @@ with tempfile.TemporaryDirectory() as temp:
         assert np.array_equal(out,result)
         assert execute(0,True)!=full and len(calls)==count
         print('OK',full,flush=True)
+
+    # Verify GeoJSON polygon clipping + Google / ESRI providers
+    poly_job = validate_job({
+        'version': 1,
+        'selection': 'polygon',
+        'provider': 'esri_imagery',
+        'mode': 'both',
+        'zoom': 16,
+        'correctGcj': False,
+        'name': '测试行政区',
+        'bounds': [113.70, 22.85, 113.71, 22.86],
+        'outline': {
+            'type': 'Polygon',
+            'coordinates': [[
+                [113.702, 22.852], [113.708, 22.852],
+                [113.708, 22.858], [113.702, 22.858], [113.702, 22.852]
+            ]]
+        }
+    })
+    out_poly = run(poly_job, folder, '', stop, lambda m: None, fake, epsg=4326, size=0, cleanup=True)
+    assert out_poly.is_file() and '测试行政区' in out_poly.name
+    for prov in PROVIDERS:
+        validate_job(dict(version=1, selection='rectangle', provider=prov, mode='base', zoom=15,
+                          correctGcj=False, bounds=[113.7, 22.85, 113.71, 22.86]))
+    print('OK GeoJSON polygon + all 8 providers', out_poly, flush=True)

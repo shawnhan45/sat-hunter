@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 import shapely
@@ -22,7 +23,9 @@ def read_shapes(path):
         request = Path(work, 'path.json')
         result = Path(work, 'features.json')
         request.write_text(json.dumps(str(path.resolve())))
-        script = Path(__file__).with_name('arc_read.py')
+        script = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parent)) / 'arc_read.py'
+        if not script.is_file():
+            script = Path(__file__).with_name('arc_read.py')
         subprocess.run([interpreters[0], '-B', script, request, result], cwd=work,
                        creationflags=subprocess.CREATE_NO_WINDOW, timeout=240, check=True)
         data = json.loads(result.read_text())

@@ -51,7 +51,7 @@ jobs:
           commit_message: "Deploy Pages from ${{ github.ref_name }} (${{ github.sha }})"
 
   release-windows:
-    name: Package Windows Desktop Release
+    name: Package Windows Desktop EXE
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: windows-latest
     needs: web
@@ -64,14 +64,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
-      - name: Assemble portable Windows package
-        run: python bundle.py
-      - name: Verify GeoTIFF projection, cache, and loopback bridge
+      - name: Install Python dependencies and PyInstaller
         run: |
-          runtime/python.exe -B tests/smoke.py
-          runtime/python.exe -B tests/cache.py
-          runtime/python.exe -B tests/bridge.py
+          python -m pip install --upgrade pip
+          python -m pip install --only-binary=:all: -r requirements.txt pyinstaller
+      - name: Verify GeoTIFF projection, polygon clipping, cache, and loopback bridge
+        env:
+          PYTHONPATH: desktop
+        run: |
+          python -B tests/smoke.py
+          python -B tests/cache.py
+          python -B tests/bridge.py
+      - name: Build single-file Windows EXE
+        run: python bundle.py
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: SatHunter-Windows-x64-v*.zip
+          files: |
+            SatHunter-Windows-x64-v*.exe
+            使用说明.txt

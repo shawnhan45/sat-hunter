@@ -30,9 +30,9 @@ Sat-Hunter 提供 **在线网页端（即开即用）** 与 **Windows 本地桌�
 
 | 能力项 | 在线网页版（GitHub Pages） | Windows 本地下载器（v1.6+） |
 | :--- | :--- | :--- |
-| **运行方式** | 浏览器直接打开，零安装 | 解压双击 `启动下载器.cmd`（内置独立 Python 运行时，免装 GDAL） |
-| **支持图源** | 高德、天地图、Google 卫星、ESRI 卫星/萤火虫/地形/灰底（8 种） | 高德卫星、天地图卫星（支持纯影像 / 影像＋路网注记 / 仅透明注记） |
-| **选区方式** | 全国省/市/区县轮廓搜索（支持名称/区划代码）、地图矩形框选、常用范围收藏 | 本机浏览器联动框选、加载 `.satjob.json`、**导入 CAD `.dwg` / `.shp` 闭合红线** |
+| **运行方式** | 浏览器直接打开，零安装 | 下载单文件 `SatHunter-Windows-x64-v*.exe` 双击即用（免安装、免装 GDAL） |
+| **支持图源** | 高德、天地图、Google 卫星、ESRI 卫星/萤火虫/地形/灰底（8 种） | **全部 8 种图源**（支持纯影像 / 影像＋路网注记 / 仅透明注记） |
+| **选区方式** | 全国省/市/区县轮廓搜索（支持名称/区划代码）、地图矩形框选、常用范围收藏 | 本机浏览器联动框选（**矩形 & 行政区精准裁剪**）、加载 `.satjob.json` / `.satregion`、**导入 CAD `.dwg` / `.shp` 闭合红线** |
 | **输出格式** | `GeoTIFF`（WGS84 经纬度）或 `PNG` | 流式分块 `GeoTIFF` / `BigTIFF`（兼容 ArcMap 10.2+ / ArcGIS Pro / QGIS） |
 | **输出坐标系** | `EPSG:4326`（WGS84，可选大陆 GCJ-02 近似纠偏） | `EPSG:4326`、`EPSG:4490`（CGCS2000 经纬度）、`EPSG:4526` / `4547`（CGCS2000 3度带） |
 | **大图与续传** | 受浏览器 Canvas 限制（建议 ≤ 1500 张瓦片、单边 ≤ 16384 px） | SQLite 瓦片缓存、断点续传、空间预检、可按 `4096 / 8192 / 16384` 像素自动分幅 |
@@ -48,14 +48,15 @@ Sat-Hunter 提供 **在线网页端（即开即用）** 与 **Windows 本地桌�
 3. **选择底图与参数**：切换底图图源、拖动导出级别（`Z6–Z18`，支持一键同步当前地图浏览级别）、选择图层内容与 `GeoTIFF / PNG` 格式。
 4. **导出成果**：
    - 范围适中时，直接点击 **浏览器下载 (GeoTIFF/PNG)**；
-   - 若瓦片量超过浏览器画布上限（`> 1500` 张或单边 `> 16384 px`），底部右侧会自动出现 **导出本地任务** 按钮，可生成 `.satjob.json` 交由 Windows 本地下载器高速拼接（本地端当前支持高德/天地图矩形范围；若当前为行政区轮廓，可一键点击「转为外接矩形」）。
+   - 若瓦片量超过浏览器画布上限（`> 1500` 张或单边 `> 16384 px`），底部右侧会自动出现 **导出本地任务** 按钮，可生成 `.satjob.json`（支持全部 8 种底图、矩形框选与行政区多边形裁剪）交由 Windows 本地下载器高速拼接。
 
 ### 方式二：Windows 本地 GeoTIFF 下载器（适合超大图、CGCS2000 投影与规划红线）
 
-1. 前往 [Releases](https://github.com/shawnhan45/sat-hunter/releases) 下载最新 `SatHunter-Windows-x64-v*.zip`，解压至本地可写目录，双击 **`启动下载器.cmd`**。
+1. 前往 [Releases](https://github.com/shawnhan45/sat-hunter/releases/latest) 直接下载单文件 **`SatHunter-Windows-x64-v*.exe`**，双击即可运行（无需解压或安装 Python/GDAL）。
 2. **地图联动框选**：
    - 点击下载器中的 **「Chrome 框选」**，会自动打开本机离线框选页面；
-   - 选择高德或天地图并绘制矩形后，点击网页底部 **「发送到本地下载器 (GeoTIFF)」**，桌面端将自动弹出任务确认框。
+   - 任意选择 8 种底图并搜索行政区或绘制矩形，点击网页底部 **「发送到本地下载器 (GeoTIFF)」**，桌面端将自动弹出任务确认框。
+   - 若已在本地下载器填写了天地图服务端 `tk`，本机框选网页会自动通过本地代理预览天地图，无需再单独申请和填写浏览器端 `tk`。
 3. **导入 CAD / SHP 规划红线**（需本机装有 ArcGIS Desktop Python 2.7 `ArcPy`，默认探测 `C:\Python27\ArcGIS*\python.exe`，亦可通过环境变量 `SAT_ARCPY` 指定）：
    - 点击 **「导入 DWG / SHP」**（ArcGIS 10.2 建议另存为 DWG 2010 模型空间独立闭合多段线）；
    - 选择图层与范围（支持 `Ctrl` 多选），核对原始坐标系（如 `4526` 带号坐标 vs `4547` 无带号 114° 中央经线坐标）及外扩距离；
@@ -84,19 +85,21 @@ pnpm run dev
 # 2. 类型检查与前端生产构建（输出至 dist/）
 pnpm run build
 
-# 3. 组装 Windows x64 免安装便携包（生成 SatHunter-Windows-x64-v*.zip）
+# 3. 封装 Windows x64 单文件可执行程序（生成 SatHunter-Windows-x64-v*.exe）
+python -m pip install -r requirements.txt pyinstaller
 python bundle.py
 
 # 4. 运行自动化回归验证（裁剪投影、分幅一致性、缓存续传、本机回传桥接）
-runtime/python.exe -B tests/smoke.py
-runtime/python.exe -B tests/cache.py
-runtime/python.exe -B tests/bridge.py
+$env:PYTHONPATH = "desktop"
+python -B tests/smoke.py
+python -B tests/cache.py
+python -B tests/bridge.py
 ```
 
 ### CI / CD 发布流程
 
 - **日常更新网页（GitHub Pages）**：推送代码至 `main` 分支（或在 Actions 页面手动触发），GitHub Actions 会自动编译前端并发布至 `gh-pages` 分支。
-- **发布桌面版安装包（GitHub Releases）**：更新 `package.json` 中的 `version` 后，推送 `v*` 标签（如 `git tag v1.6.2 && git push origin v1.6.2`），Actions 将同时更新 GitHub Pages 并自动打包上传 `SatHunter-Windows-x64-v*.zip` 至 Releases。
+- **发布桌面版单文件 EXE（GitHub Releases）**：更新 `package.json` 中的 `version` 后，推送 `v*` 标签（如 `git tag v1.7.0 && git push origin v1.7.0`），Actions 将同时更新 GitHub Pages 并自动打包上传 `SatHunter-Windows-x64-v*.exe` 至 Releases。
 
 ---
 

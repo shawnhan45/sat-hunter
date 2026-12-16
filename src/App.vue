@@ -92,11 +92,36 @@
                 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
                 : 'bg-blue-50 text-blue-700 border border-blue-200/70 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30'
             ">
-            {{ session ? "本地连接 1.6.2" : "Pro" }}
+            {{ session ? "本地连接 1.7.0" : "Pro" }}
           </span>
         </div>
 
         <div class="flex items-center gap-1 shrink-0">
+          <!-- Windows Desktop EXE Download Link (Online Web Mode) -->
+          <a
+            v-if="!session"
+            :href="releaseDownloadUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="下载 Windows 本地下载器 (.exe)，支持超大图分幅、CGCS2000 投影与 CAD 红线"
+            class="h-7 px-2 rounded-lg flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30 dark:hover:bg-emerald-500/25 transition-colors">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>本地版</span>
+          </a>
+
           <!-- Theme Toggle -->
           <button
             type="button"
@@ -240,11 +265,6 @@
             <p v-if="searchError" class="mt-1 text-xs text-rose-500 dark:text-rose-400">
               {{ searchError }}
             </p>
-            <p
-              v-else-if="session"
-              class="mt-1 text-xs text-amber-600 dark:text-amber-400">
-              本地连接模式仅接收「矩形框选」，行政区轮廓可使用下方浏览器直下。
-            </p>
           </div>
 
           <!-- Tab 2: Rectangle Draw -->
@@ -385,7 +405,7 @@
               2. 底图图源
             </span>
             <span class="text-xs text-slate-400 dark:text-slate-500">
-              {{ session ? "绿点支持本地下载器" : "绿点含独立路网注记" }}
+              绿点含独立路网注记
             </span>
           </div>
 
@@ -404,11 +424,7 @@
               @click="setBaseMap(option.id)">
               <span class="truncate">{{ option.name }}</span>
               <span
-                v-if="
-                  session
-                    ? option.id === 'gaode_vector' || option.id === 'tianditu'
-                    : option.hasLabels
-                "
+                v-if="option.hasLabels"
                 class="w-1.5 h-1.5 rounded-full shrink-0"
                 :class="
                   option.id === currentBaseMap
@@ -422,11 +438,27 @@
           <div
             v-if="currentBaseMap === 'tianditu'"
             class="mt-2 pt-2 border-t border-slate-200/70 dark:border-slate-700/70 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-medium text-slate-600 dark:text-slate-300">
-                天地图浏览器密钥 (tk)
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-medium text-slate-600 dark:text-slate-300">
+                  天地图浏览器密钥 (tk)
+                </span>
+                <button
+                  type="button"
+                  title="查看天地图密钥申请方式与注意事项"
+                  class="w-4 h-4 rounded-full bg-slate-200/90 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-blue-100 hover:text-blue-600 dark:hover:bg-blue-500/25 dark:hover:text-blue-300 text-[11px] font-bold inline-flex items-center justify-center cursor-pointer transition-colors"
+                  @click="showTdtGuide = !showTdtGuide">
+                  ?
+                </button>
+              </div>
+              <span
+                v-if="session && tiandituProxyReady"
+                class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                ✓ 已复用本地密钥
               </span>
-              <label class="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 cursor-pointer">
+              <label
+                v-else
+                class="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 cursor-pointer">
                 <input
                   type="checkbox"
                   v-model="rememberKey"
@@ -434,11 +466,44 @@
                 <span>记住密钥</span>
               </label>
             </div>
-            <div class="relative flex items-center">
+
+            <!-- Collapsible Tianditu Key Guide -->
+            <div
+              v-if="showTdtGuide"
+              class="p-2.5 rounded-lg bg-blue-50/80 dark:bg-slate-800 border border-blue-200/80 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 space-y-1 leading-relaxed select-text">
+              <div class="flex items-center justify-between">
+                <strong class="text-slate-800 dark:text-slate-100">天地图密钥 (tk) 申请说明</strong>
+                <button
+                  type="button"
+                  class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                  @click="showTdtGuide = false">
+                  收起
+                </button>
+              </div>
+              <p>
+                1. 前往
+                <a
+                  href="https://console.tianditu.gov.cn/api/key"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-blue-600 dark:text-blue-400 font-medium underline hover:no-underline">
+                  天地图控制台 (console.tianditu.gov.cn) ↗
+                </a>
+                免费注册并点击「创建新应用」。
+              </p>
+              <p>
+                2. <strong>网页端使用</strong>请选「<strong>浏览器端</strong>」类型，域名白名单留空（或填 <code class="px-1 rounded bg-white/80 dark:bg-slate-900">shawnhan45.github.io</code>）。
+              </p>
+              <p>
+                3. <strong>本地下载器</strong>请选「<strong>服务端</strong>」类型；从本地版打开网页时会自动复用该密钥预览，无需重复填写。
+              </p>
+            </div>
+
+            <div v-if="!(session && tiandituProxyReady)" class="relative flex items-center">
               <input
                 :value="tiandituKeyDraft"
                 :type="showTiandituKey ? 'text' : 'password'"
-                placeholder="粘贴天地图 Web 端 tk 密钥…"
+                placeholder="粘贴天地图浏览器端 tk 密钥…"
                 class="w-full h-9 pl-2.5 pr-14 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-blue-500 outline-none text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400"
                 @input="onTiandituKeyInput"
                 @blur="commitTiandituKey"
@@ -627,21 +692,18 @@
             </template>
             <template v-else-if="tileCount > 1000 || oversized">
               共 <strong>{{ tileCount }}</strong> 瓦片 ({{ pixelSizeText }})。{{
-                oversized ? "已超网页画布上限，" : "瓦片较多，"
-              }}{{
-                localSupported
-                  ? "请点击下方「导出本地任务」交由本地下载器处理。"
-                  : currentMode === "polygon"
-                    ? "本地下载器当前仅支持矩形框选，可转为外接矩形或降低级别。"
-                    : "本地下载器当前仅支持高德/天地图，请切换图源或降低级别。"
+                oversized
+                  ? "已超网页画布上限，请点击「导出本地任务」交由本地下载器处理。"
+                  : "瓦片较多，如遇卡顿可改用本地下载器。"
               }}
-              <button
-                v-if="oversized && currentMode === 'polygon'"
-                type="button"
-                class="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded bg-amber-200/80 hover:bg-amber-300/90 dark:bg-amber-500/25 dark:hover:bg-amber-500/40 text-amber-900 dark:text-amber-200 font-semibold cursor-pointer transition-colors"
-                @click="convertPolygonToRect">
-                转为外接矩形
-              </button>
+              <a
+                v-if="!session && oversized"
+                :href="releaseDownloadUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ml-1 inline-flex items-center font-semibold text-emerald-700 dark:text-emerald-300 underline hover:no-underline">
+                下载本地版 (.exe) ↗
+              </a>
             </template>
             <template v-else>
               {{ estimate }}
@@ -662,8 +724,8 @@
             <span class="text-slate-400 dark:text-slate-500 truncate">
               {{
                 !localSupported
-                  ? "需选高德或天地图并框选矩形"
-                  : statusText || "支持 CGCS2000 投影、大图分幅与断点续传"
+                  ? "请搜索行政区或在地图上框选矩形"
+                  : statusText || "支持全图源、行政区裁剪、CGCS2000 投影与分幅续传"
               }}
             </span>
             <button
@@ -672,7 +734,7 @@
               :disabled="
                 sending ||
                 isDownloading ||
-                (currentBaseMap === 'tianditu' && !tiandituKey)
+                (currentBaseMap === 'tianditu' && !hasTiandituAccess)
               "
               class="shrink-0 font-medium text-blue-600 dark:text-blue-400 hover:underline disabled:opacity-40 cursor-pointer"
               @click="startDownload">
@@ -691,7 +753,7 @@
                 !currentMode ||
                 oversized ||
                 isDownloading ||
-                (currentBaseMap === 'tianditu' && !tiandituKey)
+                (currentBaseMap === 'tianditu' && !hasTiandituAccess)
               "
               class="flex-1 h-10 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm shadow-blue-500/20 disabled:bg-slate-200 disabled:text-slate-400 disabled:shadow-none dark:disabled:bg-slate-800 dark:disabled:text-slate-500 cursor-pointer disabled:cursor-not-allowed transition-all active:scale-[0.99]"
               @click="startDownload">
@@ -708,19 +770,8 @@
               v-if="oversized"
               type="button"
               :disabled="isDownloading || !localSupported"
-              :title="
-                localSupported
-                  ? '导出 .satjob.json 任务文件，在 Windows 本地下载器中支持超大图分幅与 CGCS2000 坐标系'
-                  : currentMode === 'polygon'
-                    ? '本地下载器当前仅支持矩形框选，请先点击上方「转为外接矩形」'
-                    : '本地下载器当前仅支持高德或天地图，请切换图源后导出'
-              "
-              class="h-10 px-3.5 shrink-0 rounded-xl border font-bold text-[13px] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-              :class="
-                localSupported
-                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 shadow-sm shadow-emerald-500/20'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 border-slate-200 dark:border-slate-700'
-              "
+              title="导出 .satjob.json 任务文件，使用 Windows 本地下载器 (.exe) 支持全图源、行政区裁剪、超大图分幅与 CGCS2000 投影"
+              class="h-10 px-3.5 shrink-0 rounded-xl border font-bold text-[13px] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 shadow-sm shadow-emerald-500/20"
               @click="exportLocalTask">
               导出本地任务
             </button>
@@ -816,11 +867,16 @@
     isGcj: boolean;
   }
 
+  const releaseDownloadUrl =
+    "https://github.com/shawnhan45/sat-hunter/releases/latest";
+
   const session =
     location.hostname === "127.0.0.1"
       ? new URLSearchParams(location.hash.slice(1)).get("sat")
       : null;
 
+  const tiandituProxyReady = ref(false);
+  const showTdtGuide = ref(false);
   const sidebarCollapsed = ref(false);
   const activeTab = ref<SelectionTab>(session ? "rect" : "region");
 
@@ -923,8 +979,15 @@
     }
   });
 
+  const hasTiandituAccess = computed(
+    () => Boolean(tiandituKey.value) || Boolean(session && tiandituProxyReady.value),
+  );
+
   const googleTiles = "https://mt0.google.com/vt?hl=zh-CN&x={x}&y={y}&z={z}&lyrs=";
   function tiandituTiles(layer: "img" | "cia") {
+    if (session && tiandituProxyReady.value) {
+      return `/api/tdt/${layer}/{z}/{y}/{x}?sat=${encodeURIComponent(session)}`;
+    }
     return (
       "https://t0.tianditu.gov.cn/" +
       layer +
@@ -1078,7 +1141,7 @@
       labelLayer.value = null;
     }
     const config = baseMapOptions.find((item) => item.id === id);
-    if (!config || (id === "tianditu" && !tiandituKey.value)) return;
+    if (!config || (id === "tianditu" && !hasTiandituAccess.value)) return;
     const layer = L.tileLayer(config.url, {
       maxZoom: 19,
       crossOrigin: "anonymous",
@@ -1206,22 +1269,24 @@
     statusText.value = "已清除选区，请重新选择范围";
   }
 
-  function convertPolygonToRect() {
-    if (currentMode.value !== "polygon" || !cityLayer.value || !map.value) return;
-    const bounds = (cityLayer.value as L.GeoJSON).getBounds();
-    clearAllLayers(false);
-    searchQuery.value = undefined;
-    searchError.value = "";
-    activeTab.value = "rect";
-    const rect = L.rectangle(bounds).addTo(map.value);
-    rectLayer.value = rect;
-    recordRectAnchor(rect);
-    rect.on("pm:edit", () => {
-      recordRectAnchor(rect);
-      updateEstimate();
-    });
-    setMode("rect");
-    statusText.value = "已转为外接矩形，可微调角点后导出本地任务";
+  function convertGeoJSONToWgs(geometry: GeoJSONResult): GeoJSONResult {
+    const convertRing = (ring: any[]) =>
+      ring.map((coord: [number, number]) => {
+        const pt = convertPointGcj(L.latLng(coord[1], coord[0]), false);
+        return [pt.lng, pt.lat];
+      });
+    if (geometry.type === "Polygon") {
+      return {
+        type: "Polygon",
+        coordinates: geometry.coordinates.map(convertRing),
+      };
+    }
+    return {
+      type: "MultiPolygon",
+      coordinates: geometry.coordinates.map((poly: any[]) =>
+        poly.map(convertRing),
+      ),
+    };
   }
 
   onMounted(() => {
@@ -1323,6 +1388,22 @@
     });
 
     loadAddressData();
+
+    if (session) {
+      fetch(`/api/capabilities?sat=${encodeURIComponent(session)}`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((caps) => {
+          if (caps && caps.tiandituProxy) {
+            tiandituProxyReady.value = true;
+            if (currentBaseMap.value === "tianditu") {
+              setBaseMap("tianditu", true);
+            }
+          }
+        })
+        .catch(() => {
+          /* ignore */
+        });
+    }
   });
 
   const clearAllLayers = (resetMode = true) => {
@@ -1746,24 +1827,32 @@
     statusText.value = `已恢复收藏：${f.name}`;
   }
 
-  const localSupported = computed(
-    () =>
-      currentMode.value === "rect" &&
-      (currentBaseMap.value === "gaode_vector" ||
-        currentBaseMap.value === "tianditu"),
-  );
+  const localSupported = computed(() => Boolean(currentMode.value));
 
   const sending = ref(false);
   async function exportLocalTask() {
     commitTiandituKey();
-    if (!localSupported.value || !rectLayer.value) return;
-    const bounds = rectLayer.value.getBounds();
+    let bounds: L.LatLngBounds | null = null;
+    if (currentMode.value === "rect" && rectLayer.value) {
+      bounds = rectLayer.value.getBounds();
+    } else if (currentMode.value === "polygon" && cityLayer.value && cityGeoJSON.value) {
+      bounds = (cityLayer.value as L.GeoJSON).getBounds();
+    }
+    if (!bounds) return;
+
     const center = bounds.getCenter();
-    const task = {
+    const rectify =
+      correctGcj.value &&
+      center.lng >= 72 &&
+      center.lng <= 138 &&
+      center.lat >= 0.8 &&
+      center.lat <= 56;
+
+    const task: Record<string, any> = {
       version: 1,
-      selection: "rectangle",
+      selection: currentMode.value === "polygon" ? "polygon" : "rectangle",
       provider: currentBaseMap.value,
-      mode: mode.value,
+      mode: effectiveMode.value,
       zoom: zoomLevel.value,
       bounds: [
         bounds.getWest(),
@@ -1771,18 +1860,32 @@
         bounds.getEast(),
         bounds.getNorth(),
       ],
-      correctGcj:
-        correctGcj.value &&
-        center.lng >= 72 &&
-        center.lng <= 138 &&
-        center.lat >= 0.8 &&
-        center.lat <= 56,
+      correctGcj: rectify,
     };
+
+    if (currentMode.value === "polygon" && cityGeoJSON.value) {
+      task.outline = rectify
+        ? convertGeoJSONToWgs(cityGeoJSON.value)
+        : cityGeoJSON.value;
+      if (selectedData.value?.name) {
+        task.name = selectedData.value.name;
+      }
+      if (rectify) {
+        const pad = 0.004;
+        task.bounds = [
+          Math.max(-180, bounds.getWest() - pad),
+          Math.max(-85, bounds.getSouth() - pad),
+          Math.min(180, bounds.getEast() + pad),
+          Math.min(85, bounds.getNorth() + pad),
+        ];
+      }
+    }
+
     if (session) {
       if (sending.value) return;
       sending.value = true;
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 10000);
+      const timer = setTimeout(() => controller.abort(), 15000);
       try {
         const response = await fetch("/api/selection", {
           method: "POST",
@@ -1817,10 +1920,11 @@
     );
     const link = document.createElement("a");
     link.href = url;
-    link.download = `sat-${task.provider}-z${task.zoom}.satjob.json`;
+    const tag = task.name ? `${task.name}-` : "";
+    link.download = `sat-${tag}${task.provider}-z${task.zoom}.satjob.json`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-    statusText.value = "任务已导出，请用 Windows 本地下载器打开";
+    statusText.value = "任务已导出，请用 Windows 本地下载器 (.exe) 打开";
   }
 
   const startDownload = async () => {
