@@ -1,116 +1,107 @@
 <div align="center">
-  <img src="./public/logo.svg" width="120" alt="Sat-Hunter Logo" />
+  <img src="./public/logo.svg" width="96" alt="Sat-Hunter Logo" />
   <h1>Sat-Hunter</h1>
   <p>
-    <b>卫星底图下载器</b>
+    <b>区域卫星瓦片底图下载器 · 在线网页版 &amp; Windows 本地 GeoTIFF 下载器</b>
     <br/>
-    基于 Vue 3 和 Leaflet 的在线卫星瓦片底图下载工具
+    支持多源卫星底图浏览、行政区/矩形/CAD 红线裁剪、GCJ-02 近似纠偏、CGCS2000 投影重采样与大图分幅续传
   </p>
-  
+
   <p>
+    <a href="https://shawnhan45.github.io/sat-hunter/">
+      <img src="https://img.shields.io/badge/在线体验-GitHub%20Pages-2563EB?style=flat-square" alt="Online Demo">
+    </a>
+    <a href="https://github.com/shawnhan45/sat-hunter/releases">
+      <img src="https://img.shields.io/badge/Windows%20x64-本地下载器-059669?style=flat-square" alt="Windows Release">
+    </a>
     <a href="./LICENSE">
       <img src="https://img.shields.io/badge/license-Apache%202.0-blue.svg?style=flat-square" alt="License">
     </a>
-    <img src="https://img.shields.io/badge/vue-3.x-42b883.svg?style=flat-square" alt="Vue 3">
-    <img src="https://img.shields.io/badge/typescript-%5E5.0-3178C6.svg?style=flat-square" alt="TypeScript">
-    <img src="https://img.shields.io/badge/vite-%5E7.0-646CFF.svg?style=flat-square" alt="Vite">
-    <a href="https://github.com/knight-L/sat-hunter/pulls">
-      <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square" alt="PRs Welcome">
-    </a>
+    <img src="https://img.shields.io/badge/vue-3.5-42b883.svg?style=flat-square" alt="Vue 3">
+    <img src="https://img.shields.io/badge/python-3.12%2B-3776AB.svg?style=flat-square" alt="Python">
   </p>
 </div>
 
-## ✨ 主要功能
+---
 
-- **多源底图支持**：内置多种常用底图源，包括：
-  - 高德卫星地图
-  - Google 卫星地图
-  - ESRI 影像 (Imagery, Firefly, Light/Dark Gray)
-  - 地形图 (Hill Shade)
-- **灵活的选区模式**：
-  - **区域轮廓下载**：支持按行政区划（省、市、区/县）搜索并自动选中轮廓范围。
-  - **矩形框选下载**：提供画图工具，支持在地图上自由绘制矩形框进行下载。
-- **自定义缩放级别**：支持 6-18 级的缩放级别调整，满足不同精度的需求。
-- **实时预览与估算**：
-  - 实时显示选中区域的瓦片数量估算。
-  - 大数据量警告（超过 1000 张瓦片提示，超过 1500 张限制下载），防止浏览器崩溃。
-- **自动拼接下载**：后端自动获取所有切片并在前端 Canvas 中拼接，一键导出为图片。
-- **主题适配**：
-  - 支持 **暗色模式 (Dark Mode)**，根据系统设置自动切换或手动切换。
+## ✨ 功能概览
 
-## 🛠️ 技术栈
+Sat-Hunter 提供 **在线网页端（即开即用）** 与 **Windows 本地桌面端（免安装便携包，突破浏览器画布内存上限）** 两种协同工作模式：
 
-- **前端框架**: [Vue 3](https://vuejs.org/) + [TypeScript](https://www.typescriptlang.org/)
-- **构建工具**: [Vite](https://vitejs.dev/)
-- **样式库**: [Tailwind CSS](https://tailwindcss.com/)
-- **地图引擎**: [Leaflet](https://leafletjs.com/)
-- **绘图插件**: [Leaflet-Geoman](https://geoman.io/leaflet-geoman)
+| 能力项 | 在线网页版（GitHub Pages） | Windows 本地下载器（v1.6+） |
+| :--- | :--- | :--- |
+| **运行方式** | 浏览器直接打开，零安装 | 解压双击 `启动下载器.cmd`（内置独立 Python 运行时，免装 GDAL） |
+| **支持图源** | 高德、天地图、Google 卫星、ESRI 卫星/萤火虫/地形/灰底（8 种） | 高德卫星、天地图卫星（支持纯影像 / 影像＋路网注记 / 仅透明注记） |
+| **选区方式** | 全国省/市/区县轮廓搜索（支持名称/区划代码）、地图矩形框选、常用范围收藏 | 本机浏览器联动框选、加载 `.satjob.json`、**导入 CAD `.dwg` / `.shp` 闭合红线** |
+| **输出格式** | `GeoTIFF`（WGS84 经纬度）或 `PNG` | 流式分块 `GeoTIFF` / `BigTIFF`（兼容 ArcMap 10.2+ / ArcGIS Pro / QGIS） |
+| **输出坐标系** | `EPSG:4326`（WGS84，可选大陆 GCJ-02 近似纠偏） | `EPSG:4326`、`EPSG:4490`（CGCS2000 经纬度）、`EPSG:4526` / `4547`（CGCS2000 3度带） |
+| **大图与续传** | 受浏览器 Canvas 限制（建议 ≤ 1500 张瓦片、单边 ≤ 16384 px） | SQLite 瓦片缓存、断点续传、空间预检、可按 `4096 / 8192 / 16384` 像素自动分幅 |
 
-## 🚀 快速开始
+---
+
+## 🚀 快速使用
+
+### 方式一：在线网页直接下载（适合中小范围快速出图）
+
+1. 打开在线页面：**https://shawnhan45.github.io/sat-hunter/**
+2. **选择范围**：在左侧「选区范围」切换 **行政区轮廓**（支持省/市/区县名称与 6 位行政区划代码检索）或点击 **矩形框选** 在地图上画框；常用矩形可一键存入 **收藏夹**。
+3. **选择底图与参数**：切换底图图源、拖动导出级别（`Z6–Z18`，支持一键同步当前地图浏览级别）、选择图层内容与 `GeoTIFF / PNG` 格式。
+4. **导出成果**：
+   - 范围适中时，直接点击 **浏览器下载 (GeoTIFF/PNG)**；
+   - 若瓦片量超过浏览器画布上限（选高德/天地图矩形时），可点击右侧 **导出本地任务** 生成 `.satjob.json`，交由 Windows 本地下载器高速拼接。
+
+### 方式二：Windows 本地 GeoTIFF 下载器（适合超大图、CGCS2000 投影与规划红线）
+
+1. 前往 [Releases](https://github.com/shawnhan45/sat-hunter/releases) 下载最新 `SatHunter-Windows-x64-v*.zip`，解压至本地可写目录，双击 **`启动下载器.cmd`**。
+2. **地图联动框选**：
+   - 点击下载器中的 **「Chrome 框选」**，会自动打开本机离线框选页面；
+   - 选择高德或天地图并绘制矩形后，点击网页底部 **「发送到本地下载器 (GeoTIFF)」**，桌面端将自动弹出任务确认框。
+3. **导入 CAD / SHP 规划红线**（需本机装有 ArcGIS Desktop Python 2.7 `ArcPy`，默认探测 `C:\Python27\ArcGIS*\python.exe`，亦可通过环境变量 `SAT_ARCPY` 指定）：
+   - 点击 **「导入 DWG / SHP」**（ArcGIS 10.2 建议另存为 DWG 2010 模型空间独立闭合多段线）；
+   - 选择图层与范围（支持 `Ctrl` 多选），核对原始坐标系（如 `4526` 带号坐标 vs `4547` 无带号 114° 中央经线坐标）及外扩距离；
+   - 点击 **「地图预览」** 核对位置无误后，点击 **「使用此范围」**。
+4. **分幅、缓存与续传**：
+   - ArcGIS 10.2 建议分幅边长选 `8192` 像素，超过单幅时会自动输出至同名文件夹；
+   - 默认下载成功后自动清理临时 `.sat-cache`，暂停或网络中断的任务再次点击「开始 / 继续下载」即可仅补齐缺失瓦片与分块进度；
+   - 天地图密钥采用当前 Windows 账户 DPAPI 加密存储于 `%LOCALAPPDATA%\SatHunterLocal`（网页端预览用浏览器端 `tk`，桌面端下载用服务端 `tk`）。详细说明参见 [使用说明.txt](./使用说明.txt)。
+
+---
+
+## 🛠️ 本地开发与打包构建
 
 ### 环境要求
 
-- Node.js (推荐 v16+)
-- pnpm (推荐) 或 npm / yarn
+- **前端网页**：Node.js `20+`（CI 使用 `24`）、`pnpm 10+`
+- **桌面端打包**：Windows x64 Python `3.12+`（CI 使用 `3.14`）
 
-### 安装步骤
-
-1. **克隆仓库**
-
-   ```bash
-   git clone https://github.com/your-username/sat-hunter.git
-   cd sat-hunter
-   ```
-
-2. **安装依赖**
-
-   ```bash
-   pnpm install
-   # 或者
-   npm install
-   ```
-
-3. **启动开发服务器**
-
-   ```bash
-   pnpm dev
-   # 或者
-   npm run dev
-   ```
-
-4. **打开浏览器**
-
-   访问终端输出的本地地址（通常是 `http://localhost:5173`）即可使用。
-
-### 构建部署
-
-构建生产环境版本：
+### 常用命令
 
 ```bash
-pnpm build
+# 1. 安装前端依赖并启动本地开发服务器
+pnpm install --frozen-lockfile
+pnpm run dev
+
+# 2. 类型检查与前端生产构建（输出至 dist/）
+pnpm run build
+
+# 3. 组装 Windows x64 免安装便携包（生成 SatHunter-Windows-x64-v*.zip）
+python bundle.py
+
+# 4. 运行自动化回归验证（裁剪投影、分幅一致性、缓存续传、本机回传桥接）
+runtime/python.exe -B tests/smoke.py
+runtime/python.exe -B tests/cache.py
+runtime/python.exe -B tests/bridge.py
 ```
 
-构建产物将输出到 `dist` 目录，可部署至任何静态网站托管服务（如 Nginx, Vercel, Netlify）。
+### CI / CD 发布流程
 
-## 📖 使用指南
+- **日常更新网页（GitHub Pages）**：推送代码至 `main` 分支（或在 Actions 页面手动触发），GitHub Actions 会自动编译前端并发布至 `gh-pages` 分支。
+- **发布桌面版安装包（GitHub Releases）**：更新 `package.json` 中的 `version` 后，推送 `v*` 标签（如 `git tag v1.6.2 && git push origin v1.6.2`），Actions 将同时更新 GitHub Pages 并自动打包上传 `SatHunter-Windows-x64-v*.zip` 至 Releases。
 
-1. **选择底图**：在左侧设置面板底部，点击选择你需要的底图风格（如“高德卫星”或“Google 卫星”）。
-2. **确定范围**：
-   - **方式一（区域搜索）**：在“按区域轮廓下载”输入框中，输入城市名称（如“北京市”），选择对应的行政区。
-   - **方式二（手动框选）**：点击地图左侧工具栏的黑色矩形图标（⬛），在地图上拖拽画出一个矩形框。
-3. **调整精度**：拖动“缩放级别 (Zoom)”滑块。
-   - 级别越高，地图越清晰，但文件体积和瓦片数量也会急剧增加。
-   - 建议先关注“预计瓦片”数量，避免一次性下载过大区域。
-4. **开始下载**：点击“开始下载”按钮。
-   - 系统将自动下载所有瓦片并在本地拼接。
-   - 进度条完成后，浏览器会自动弹出图片下载保存对话框。
+---
 
-## ⚠️ 注意事项
+## ⚠️ 注意事项与致谢
 
-- **数据来源**：本工具使用的地图服务均来自公开的第三方瓦片服务（高德、Google、ESRI 等），仅供学习和科研使用。
-- **跨域问题**：部分地图源可能存在跨域限制，本工具已配置 `crossOrigin: "anonymous"`，但仍可能受限于源站策略。
-- **性能限制**：由于纯前端拼接图片，受限于浏览器内存，不建议一次性下载过大范围（建议瓦片数控制在 1000 张以内）。
-
-## 📄 许可证
-
-[Apache License 2.0](./LICENSE) License
+- 本工具所调用的地图瓦片服务均来自公开第三方图源（高德、天地图、Google、ESRI 等），请遵守各图源服务条款与配额要求，仅供学习、科研与规划辅助制图参考。
+- 高德底图的 `GCJ-02 -> WGS84` 为近似纠偏算法，高精度工程定界请务必对照实测已知控制点校核。
+- 本项目前端演进自 [knight-L/sat-hunter](https://github.com/knight-L/sat-hunter)，遵循 [Apache License 2.0](./LICENSE) 开源许可。

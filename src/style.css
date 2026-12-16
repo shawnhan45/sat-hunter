@@ -2,24 +2,135 @@
 
 @variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --color-gray-900: #3d3d3d;
-  --color-gray-800: #282828;
-  --color-gray-700: #575757;
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.45) transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
-  @apply w-1.5;
+  width: 5px;
+  height: 5px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  @apply bg-transparent;
+  background: transparent;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  @apply bg-gray-300 rounded-full dark:bg-gray-600;
+  background-color: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  @apply bg-gray-400 dark:bg-gray-500;
+  background-color: rgba(100, 116, 139, 0.7);
+}
+
+.dark .custom-scrollbar {
+  scrollbar-color: rgba(71, 85, 105, 0.7) transparent;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(71, 85, 105, 0.7);
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 116, 139, 0.9);
+}
+
+/* Range input refinement */
+input[type="range"].sat-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+}
+
+input[type="range"].sat-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #2563eb;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].sat-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #1d4ed8;
+}
+
+.dark input[type="range"].sat-range::-webkit-slider-thumb {
+  background: #3b82f6;
+  border-color: #0f172a;
+}
+
+/* Modernize Leaflet & Geoman controls + Dark Mode adaptation */
+.leaflet-touch .leaflet-bar,
+.leaflet-bar {
+  border: 1px solid rgba(226, 232, 240, 0.95) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+  overflow: hidden;
+}
+
+.leaflet-bar a {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  color: #334155 !important;
+  border-bottom-color: #e2e8f0 !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.leaflet-bar a:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+}
+
+.dark .leaflet-touch .leaflet-bar,
+.dark .leaflet-bar {
+  border-color: rgba(51, 65, 85, 0.9) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+.dark .leaflet-bar a {
+  background-color: rgba(15, 23, 42, 0.92) !important;
+  color: #e2e8f0 !important;
+  border-bottom-color: #334155 !important;
+}
+
+.dark .leaflet-bar a:hover {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+}
+
+.dark .leaflet-pm-toolbar .control-icon {
+  filter: invert(0.88) hue-rotate(180deg);
+}
+
+.dark .leaflet-pm-toolbar .active .control-icon {
+  filter: invert(1) brightness(1.2);
+}
+
+.dark .leaflet-pm-actions-container a {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+.dark .leaflet-pm-actions-container a:hover {
+  background-color: #334155 !important;
 }

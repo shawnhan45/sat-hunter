@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local Python runtime, cache, and release archives
+runtime/
+__pycache__/
+.sat-cache/
+SatHunter-Windows-*.zip
+SatHunter-source-*.zip
+发布包/
