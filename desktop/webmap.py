@@ -67,7 +67,7 @@ class MapHandler(SimpleHTTPRequestHandler):
             if not self._valid_session_query(parsed.query):
                 return self.send_error(403)
             has_key = bool(self.server.get_key())
-            payload = json.dumps({'tiandituProxy': has_key, 'version': '2.0.0'}).encode('utf-8')
+            payload = json.dumps({'tiandituProxy': has_key, 'version': '2.0.1'}).encode('utf-8')
             self.send_response(200)
             self.send_header('Content-Type', 'application/json')
             self.send_header('Content-Length', str(len(payload)))

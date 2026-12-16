@@ -45,7 +45,7 @@ def mainloop(root):
     root.withdraw()
     root.deiconify = lambda: None
     root.attributes = lambda *args: None
-    button = next(w for w in widgets(root) if w.winfo_class()=="TButton" and w.cget("text")=="Chrome 框选")
+    button = next(w for w in widgets(root) if w.winfo_class()=="TButton" and w.cget("text")=="打开地图框选范围")
     root.after(10,button.invoke)
     def check():
         if dialogs or errors:
@@ -64,7 +64,7 @@ with tempfile.TemporaryDirectory() as temp:
     messagebox.showerror = lambda title,msg,**kwargs: errors.append(msg)
     runpy.run_path("desktop/gui.pyw",run_name="__main__")
     assert responses == [403,400,204], (responses,errors)
-    assert len(dialogs)==1 and "Z17" in dialogs[0] and "下载成功后自动清理" in dialogs[0], (dialogs,errors)
+    assert len(dialogs)==1 and "Z17" in dialogs[0] and "自动清理缓存" in dialogs[0], (dialogs,errors)
     saved = next(Path(temp).rglob("*.satregion"))
     assert json.loads(saved.read_text())==task
     print("PASS Chrome command, session, schema, desktop receipt, confirmation and stored range")
