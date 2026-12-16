@@ -97,31 +97,6 @@
         </div>
 
         <div class="flex items-center gap-1 shrink-0">
-          <!-- Windows Desktop EXE Download Link (Online Web Mode) -->
-          <a
-            v-if="!session"
-            :href="releaseDownloadUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="下载 Windows 本地下载器 (.exe)，支持超大图分幅、CGCS2000 投影与行政区裁剪"
-            class="h-7 px-2 rounded-lg flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30 dark:hover:bg-emerald-500/25 transition-colors">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
-            <span>本地版</span>
-          </a>
-
           <!-- Theme Toggle -->
           <button
             type="button"
@@ -693,17 +668,9 @@
             <template v-else-if="tileCount > 1000 || oversized">
               共 <strong>{{ tileCount }}</strong> 瓦片 ({{ pixelSizeText }})。{{
                 oversized
-                  ? "已超网页画布上限，请点击「导出本地任务」交由本地下载器处理。"
-                  : "瓦片较多，如遇卡顿可改用本地下载器。"
+                  ? "已超网页画布上限，请点击「导出本地任务」配合下方 Windows 本地版处理。"
+                  : "瓦片较多，如遇卡顿可改用下方 Windows 本地版。"
               }}
-              <a
-                v-if="!session && oversized"
-                :href="releaseDownloadUrl"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="ml-1 inline-flex items-center font-semibold text-emerald-700 dark:text-emerald-300 underline hover:no-underline">
-                下载本地版 (.exe) ↗
-              </a>
             </template>
             <template v-else>
               {{ estimate }}
@@ -776,6 +743,28 @@
               导出本地任务
             </button>
           </div>
+
+          <a
+            :href="releaseDownloadUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full h-8 px-3 rounded-lg border border-emerald-200/90 dark:border-emerald-500/30 bg-emerald-50/70 hover:bg-emerald-100/80 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>下载 Windows 本地版 (.exe) · 支持超大图与 CGCS2000</span>
+          </a>
 
           <div
             v-if="isDownloading"
