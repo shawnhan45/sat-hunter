@@ -53,7 +53,6 @@ def build_exe():
         '--workpath', str(work_dir),
         '--specpath', str(spec_dir),
         '--add-data', f'{root / "dist"};dist',
-        '--add-data', f'{root / "desktop" / "arc_read.py"};.',
         '--add-data', f'{icon_path};.',
         '--collect-data', 'pyproj',
         '--collect-binaries', 'shapely',

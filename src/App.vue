@@ -92,7 +92,7 @@
                 ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30'
                 : 'bg-blue-50 text-blue-700 border border-blue-200/70 dark:bg-blue-500/15 dark:text-blue-300 dark:border-blue-500/30'
             ">
-            {{ session ? "本地连接 2.0.1" : "Pro" }}
+            {{ session ? "本地连接 2.0.2" : "Pro" }}
           </span>
         </div>
 
@@ -103,7 +103,7 @@
             :href="releaseDownloadUrl"
             target="_blank"
             rel="noopener noreferrer"
-            title="下载 Windows 本地下载器 (.exe)，支持超大图分幅、CGCS2000 投影与 CAD 红线"
+            title="下载 Windows 本地下载器 (.exe)，支持超大图分幅、CGCS2000 投影与行政区裁剪"
             class="h-7 px-2 rounded-lg flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30 dark:hover:bg-emerald-500/25 transition-colors">
             <svg
               xmlns="http://www.w3.org/2000/svg"

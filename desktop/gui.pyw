@@ -12,12 +12,17 @@ import time
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from boundary import SYSTEMS
 from download import PROVIDERS, Stopped, estimate, read_job, run, task_id
-from redline import import_area
 from webmap import open_map
 
-VERSION = '2.0.1'
+VERSION = '2.0.2'
+
+OUTPUT_SYSTEMS = {
+    4526: 'CGCS2000 38带',
+    4547: 'CGCS2000 114°',
+    4490: 'CGCS2000 经纬度',
+    4326: 'WGS84',
+}
 
 BG_APP = '#F1F5F9'
 BG_CARD = '#FFFFFF'
@@ -208,7 +213,7 @@ def main():
     key = tk.StringVar()
     remember = tk.BooleanVar()
     show_key = tk.BooleanVar(value=False)
-    status = tk.StringVar(value='就绪 — 请先通过上方地图框选范围，或导入 DWG/SHP 红线与 .satjob 任务。')
+    status = tk.StringVar(value='就绪 — 点击上方「打开地图框选范围」在浏览器中选区，发送后自动同步至此。')
     progress_val = tk.DoubleVar(value=0.0)
     progress_pct = tk.StringVar(value='')
 
@@ -256,33 +261,7 @@ def main():
             messagebox.showerror('无法打开网页', str(exc), parent=root)
 
     map_btn = ttk.Button(action_bar, text='打开地图框选范围', style='Primary.TButton', command=launch_map)
-    map_btn.grid(row=0, column=0, sticky='ew', padx=(0, 8))
-
-    def load_job_file():
-        chosen = filedialog.askopenfilename(
-            parent=root,
-            title='加载网页导出的本地任务',
-            filetypes=[('Sat Hunter 任务', '*.satjob.json *.satregion *.json'), ('全部文件', '*.*')])
-        if not chosen:
-            return
-        try:
-            path = Path(chosen)
-            job = read_job(path)
-            set_active_job(path, job)
-            status.set('已加载任务文件，核对下方导出设置后点击「开始 / 继续下载」。')
-        except Exception as exc:
-            messagebox.showerror('无法读取任务文件', str(exc), parent=root)
-
-    def redline():
-        path = filedialog.askopenfilename(parent=root, filetypes=[('规划红线', '*.dwg *.shp')])
-        if path:
-            import_area(root, Path(path), key.get().strip(), config, accept_redline)
-
-    cad_btn = ttk.Button(action_bar, text='导入 DWG / SHP', style='Secondary.TButton', command=redline)
-    cad_btn.grid(row=0, column=1, padx=(0, 6))
-    load_btn = ttk.Button(action_bar, text='加载 .satjob', style='Secondary.TButton', command=load_job_file)
-    load_btn.grid(row=0, column=2)
-    controls.extend([cad_btn, load_btn])
+    map_btn.grid(row=0, column=0, sticky='ew')
 
     # Current task summary banner (no raw file path!)
     banner_outer = tk.Frame(card1, bg=BG_BANNER, highlightbackground=BORDER, highlightthickness=1, bd=0)
@@ -334,7 +313,7 @@ def main():
     controls.extend([dir_entry, dir_btn])
 
     # 2-column settings grid: CRS + Sheet size
-    systems = [f"{epsg} {name}" for epsg, name in SYSTEMS.items() if epsg != 3857]
+    systems = [f"{epsg} {name}" for epsg, name in OUTPUT_SYSTEMS.items()]
     ttk.Label(card2, text='输出坐标系', style='Field.TLabel').grid(row=2, column=0, sticky='w', pady=(0, 2))
     ttk.Label(card2, text='分幅边长', style='Field.TLabel').grid(row=2, column=1, sticky='w', padx=(10, 0), pady=(0, 2))
 
@@ -438,10 +417,6 @@ def main():
         set_active_job(path, job)
         save()
 
-    def accept_redline(job):
-        accept_job_dict(job)
-        status.set('已导入规划红线范围，核对坐标系与分幅后点击「开始 / 继续下载」。')
-
     if current_job_path['path'] and current_job_path['path'].is_file():
         try:
             set_active_job(current_job_path['path'], read_job(current_job_path['path']))
@@ -473,7 +448,7 @@ def main():
         try:
             path = current_job_path['path']
             if not path or not path.is_file():
-                raise ValueError('请先点击「打开地图框选范围」，或导入红线 / 加载 .satjob 任务')
+                raise ValueError('请先点击「打开地图框选范围」在浏览器中选择区域并发送到本地下载器')
             job = read_job(path)
             dest = Path(folder.get())
             if not dest.is_dir():
