@@ -11,11 +11,13 @@ import threading
 import time
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
+import webbrowser
 
 from download import PROVIDERS, Stopped, estimate, read_job, run, task_id
 from webmap import open_map
 
-VERSION = '2.0.2'
+VERSION = '2.0.3'
+TDT_CONSOLE_URL = 'https://console.tianditu.gov.cn/api/key'
 
 OUTPUT_SYSTEMS = {
     4526: 'CGCS2000 38带',
@@ -151,6 +153,13 @@ def configure_styles(root):
     style.map('Small.TButton',
               background=[('disabled', '#F1F5F9'), ('active', '#EFF6FF')],
               foreground=[('disabled', '#94A3B8'), ('active', ACCENT)])
+
+    style.configure('Link.TButton',
+                    background=BG_CARD, foreground=ACCENT, font=('Microsoft YaHei UI', 8, 'bold'),
+                    borderwidth=0, focusthickness=0, padding=(4, 1))
+    style.map('Link.TButton',
+              background=[('active', '#EFF6FF')],
+              foreground=[('active', ACCENT_HOVER)])
 
     style.configure('Card.TCheckbutton', background=BG_CARD, foreground='#475569', font=('Microsoft YaHei UI', 8))
     style.map('Card.TCheckbutton', background=[('active', BG_CARD)])
@@ -347,9 +356,49 @@ def main():
     cache_combo.bind('<<ComboboxSelected>>', remember_cache_choice)
 
     # Tianditu key row
+    def show_tdt_guide():
+        dlg = tk.Toplevel(root)
+        dlg.title('天地图服务端密钥 (tk) 申请指引')
+        dlg.configure(bg=BG_APP)
+        dlg.resizable(False, False)
+        dlg.transient(root)
+        dlg.grab_set()
+        if icon_file.is_file():
+            try:
+                dlg.iconbitmap(str(icon_file))
+            except tk.TclError:
+                pass
+        wrap = ttk.Frame(dlg, style='App.TFrame', padding=14)
+        wrap.pack(fill='both', expand=True)
+        card_out, card_in = make_card(wrap)
+        card_out.pack(fill='both', expand=True)
+        ttk.Label(card_in, text='如何申请天地图服务端 tk？', style='Section.TLabel').pack(anchor='w', pady=(0, 8))
+        tips = (
+            '1. 前往天地图开发者控制台（console.tianditu.gov.cn）免费注册并登录，点击「创建新应用」。\n\n'
+            '2. 应用类型务必选择「服务端」（若误选「浏览器端」，本地下载瓦片时会返回 403 拒绝访问）。\n\n'
+            '3. IP 白名单可留空；创建完成后复制生成的 tk 粘贴到主界面并勾选「记住密钥」。\n\n'
+            '4. 从本程序点击「打开地图框选范围」时，浏览器会自动通过本地代理复用此密钥预览天地图，无需再单独申请浏览器端密钥。'
+        )
+        ttk.Label(card_in, text=tips, style='Field.TLabel', wraplength=440, justify='left').pack(anchor='w')
+        btns = ttk.Frame(wrap, style='App.TFrame')
+        btns.pack(fill='x', pady=(10, 0))
+        ttk.Button(
+            btns,
+            text='打开天地图控制台 ↗',
+            style='Primary.TButton',
+            command=lambda: webbrowser.open(TDT_CONSOLE_URL),
+        ).pack(side='left')
+        ttk.Button(btns, text='我知道了', style='Secondary.TButton', command=dlg.destroy).pack(side='right')
+        dlg.bind('<Escape>', lambda _e: dlg.destroy())
+        dlg.update_idletasks()
+        rx = root.winfo_rootx() + (root.winfo_width() - dlg.winfo_width()) // 2
+        ry = root.winfo_rooty() + (root.winfo_height() - dlg.winfo_height()) // 2
+        dlg.geometry(f'+{max(0, rx)}+{max(0, ry)}')
+
     tdt_head = ttk.Frame(card2, style='Card.TFrame')
     tdt_head.grid(row=6, column=0, columnspan=2, sticky='ew', pady=(2, 2))
-    ttk.Label(tdt_head, text='天地图服务端 tk（仅天地图必填，框选页自动复用）', style='Field.TLabel').pack(side='left')
+    ttk.Label(tdt_head, text='天地图服务端 tk（仅天地图必填）', style='Field.TLabel').pack(side='left')
+    ttk.Button(tdt_head, text='? 申请指引', style='Link.TButton', command=show_tdt_guide).pack(side='left', padx=(6, 0))
     remember_chk = ttk.Checkbutton(tdt_head, text='记住密钥', variable=remember, style='Card.TCheckbutton')
     remember_chk.pack(side='right')
 
